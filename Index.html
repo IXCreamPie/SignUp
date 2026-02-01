@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IX_Cr3@mP!e Sign-Up</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+.parent-element::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("https://1pagequicksites.github.io/background1/compressed_1763448547149 (1).webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    z-index: -1;
+}
+.background {
+    background: rgba(229, 223, 0, 0.45);
+    padding: 20px;
+    margin: 30px auto;
+    border-radius: 20px;
+    border: 3px solid #000;
+    max-width: 500px;
+}
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px auto;
+    display: block;
+    border-radius: 8px;
+    border: 3px solid #000;
+}
+button {
+    background: #FF00D4;
+    color: #000;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 3px solid #000;
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+button:hover {
+    background: #00E5FF;
+}
+a {
+    text-decoration: none;
+    color: magenta;
+    font-weight: bold;
+}
+#notification {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+</style>
+</head>
+<body class="parent-element">
+<h1>IX_Cr3@mP!e Admin Sign-Up</h1>
+
+<div class="background">
+<form id="authForm">
+<label>Email:</label>
+<input type="email" id="email" required>
+<label>Phone Number:</label>
+<input type="text" id="phone" required>
+<label>Username:</label>
+<input type="text" id="username" required>
+<label>Personal Question 1:</label>
+<input type="text" id="q1" required>
+<label>Personal Question 2:</label>
+<input type="text" id="q2" required>
+<label>Personal Question 3:</label>
+<input type="text" id="q3" required>
+<button type="submit">Sign Up</button>
+</form>
+<div id="notification"></div>
+</div>
+
+<script>
+// Password generator
+function generatePassword() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+{}[]<>?";
+    let pwd = "";
+    for(let i=0;i<15;i++){
+        pwd += chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    return pwd;
+}
+
+document.getElementById("authForm").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const username = document.getElementById("username").value;
+    const q1 = document.getElementById("q1").value;
+    const q2 = document.getElementById("q2").value;
+    const q3 = document.getElementById("q3").value;
+
+    const password = generatePassword();
+
+    const userData = { email, phone, username, questions: [q1,q2,q3], password };
+    localStorage.setItem("adminUserData", JSON.stringify(userData));
+
+    console.log(`Send password to ${email}: ${password}`);
+
+    document.getElementById("notification").innerHTML = `
+    ✅ Password sent to ${email}.<br>
+    <a href="admin.html">Click here to Sign In</a>
+    `;
+    e.target.reset();
+});
+</script>
+</body>
+</html>
